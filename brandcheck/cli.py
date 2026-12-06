@@ -52,7 +52,7 @@ def _build_parser() -> argparse.ArgumentParser:
 def _format_text(hits: list[Hit]) -> str:
     lines: list[str] = []
     for hit in hits:
-        note = f" — {hit.note}" if hit.note else ""
+        note = f" ({hit.note})" if hit.note else ""
         lines.append(
             f"{hit.path}:{hit.line}:{hit.column}: {hit.severity}: "
             f"{hit.rule_id}: {hit.excerpt}{note}"

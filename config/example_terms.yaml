@@ -19,7 +19,7 @@ rules:
     note: "Invented sample word. Whole-word match, so widgetronics is not flagged."
 
   - id: sample-regex
-    pattern: "lorem[- ]ipsum[- ]sample"
+    pattern: "sample[- ]warning[- ]phrase"
     match: regex
     ignore_case: true
     severity: warning

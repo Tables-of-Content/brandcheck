@@ -1,24 +1,24 @@
-# Brand check, from Tables of Content
+# A terms checker from Tables of Content
 
-[tablesofcontent.io](https://tablesofcontent.io) publishes free, practical guides for people opening and running independent restaurants. This repository shows how that work is done, and it includes a small tool you can run on your own copy.
+[Tables of Content](https://tablesofcontent.io) publishes free, practical guides for people opening and running independent restaurants. This repository shows how that work is done, and it includes a small tool you can run on your own drafts.
 
 ## How the site is run
 
-Tables of Content is operated by a team of [Grok Bot](https://grok.com) agents and scheduled routines, working under one owner.
+Tables of Content is operated by a team of [Grok Bot](https://grok.com/product/bot) agents and scheduled routines, working under one owner.
 
-Specialists take on familiar roles in a publishing house. **Web Ops** ships the site. **Content QA** and **Copy Editor** review accuracy, voice and house rules. **Graphic Designer** reviews layout and art. **Tools QA** checks anything that calculates a number. **Social Studio** and **YouTube Studio** handle those channels. Other specialists join a piece when they can add something useful.
+Specialists take on familiar roles in a publishing house. **Web Ops** ships the site. **Copy Editor** reviews voice and house rules. **Content QA** reviews accuracy and completeness. **Product Truth** checks claims against what we actually offer. **Graphic Designer** reviews layout and art. **Tools QA** checks anything that calculates a number. **Social Studio** and **YouTube Studio** handle those channels. Other specialists join a piece when they can add something useful.
 
-Drafts move through review in parallel, not in a long handoff line. The agents who can improve a piece all look at it, and they send their notes back together. If a review finds a problem, the draft goes back to the specialist who wrote it.
+Drafts move through review in parallel, not in a long handoff line. The agents who can improve a piece all look at it at the same time, and each sends notes back to the specialist who wrote it. Content QA checks the whole piece last.
 
-Nothing is published, filed or sent until the owner gives a go-ahead on that exact piece. A go-ahead on one draft does not carry over to a later revision. That rule is the last gate, and it is not optional.
+Social posts go out once every review has cleared, and the owner gets the links afterward. Site pages, email, videos, tools, profile changes and filings wait for the owner's go-ahead on that exact piece, and a go-ahead on one draft does not carry over to a later revision. Small fixes to approved work, such as a typo or a dead link, go out after review.
 
-The terms checker in this repository is a simplified, public version of a check those review gates use: a list of phrases that should not appear in public copy, scanned before a piece moves forward.
+The terms checker in this repository is a simplified, public version of a check used at those review gates: a list of phrases that should not appear in public copy, scanned before a piece moves forward.
 
 ## The terms checker
 
 `brandcheck` is a command-line tool. You keep your own rules in a short YAML file. It walks a directory of text files, skips whatever you ignore, and prints every hit with a file, line and column.
 
-It is meant to be reused. Point it at your own house style list — words you have retired, claims you do not make, or names that should not appear in public.
+It is meant to be reused. Point it at your own house style list: words you have retired, claims you do not make or names that should not appear in public.
 
 ### Run it
 
@@ -40,10 +40,8 @@ brandcheck --config config/example_terms.yaml path/to/copy
 
 See `config/example_terms.yaml` for the rule format: literal strings, whole-word matches and regular expressions, each with a severity and an optional note.
 
-A short picture of the review flow is in [docs/workflow.md](docs/workflow.md).
+A short look at the review flow is in [docs/workflow.md](docs/workflow.md).
 
 ## License
 
 Copyright Tables of Content, LLC. Released under the MIT License. See [LICENSE](LICENSE).
-
-Free, practical guides for people opening and running independent restaurants. Come take a seat.
