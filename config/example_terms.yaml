@@ -1,0 +1,45 @@
+# Sample rules for brandcheck.
+# The phrases below are invented placeholders. Replace them with your own list.
+# This file is ignored when you scan a tree with this sample config, so the
+# patterns here are not reported as hits against themselves.
+
+rules:
+  - id: sample-literal
+    pattern: "acme-forbidden-phrase"
+    match: literal
+    ignore_case: true
+    severity: error
+    note: "Invented sample phrase. Replace with a term you do not want in published copy."
+
+  - id: sample-word
+    pattern: "widgetron"
+    match: word
+    ignore_case: true
+    severity: error
+    note: "Invented sample word. Whole-word match, so widgetronics is not flagged."
+
+  - id: sample-regex
+    pattern: "lorem[- ]ipsum[- ]sample"
+    match: regex
+    ignore_case: true
+    severity: warning
+    note: "Invented sample regular expression, with optional punctuation between words."
+
+# Paths are relative to the scan root. Patterns without a slash match in any folder.
+ignore:
+  - ".git/**"
+  - ".venv/**"
+  - "venv/**"
+  - "__pycache__/**"
+  - "*.pyc"
+  - "*.egg-info/**"
+  - "config/**"
+  - "tests/fixtures/**"
+
+# Optional. If omitted, brandcheck uses a built-in list of text extensions.
+# extensions:
+#   - md
+#   - txt
+#   - py
+#   - yaml
+#   - html

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "brandcheck"
+version = "1.0.0"
+description = "Scan text files for banned or discouraged terms from a YAML rules file."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Tables of Content, LLC"}]
+requires-python = ">=3.10"
+dependencies = ["PyYAML>=6.0"]
+
+[project.scripts]
+brandcheck = "brandcheck.cli:main"
+
+[project.urls]
+Homepage = "https://tablesofcontent.io"
+
+[tool.setuptools.packages.find]
+include = ["brandcheck"]
